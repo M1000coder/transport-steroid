@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Fuel cost route",
+    "kind": "fuel",
+    "unit": "\u20ac"
+  },
+  {
+    "name": "Journey time",
+    "kind": "speed",
+    "unit": "h"
+  },
+  {
+    "name": "Average speed",
+    "kind": "speed",
+    "unit": "km/h"
+  },
+  {
+    "name": "Cost per km",
+    "kind": "ratio",
+    "unit": "\u20ac/km"
+  },
+  {
+    "name": "Delivery revenue",
+    "kind": "mul",
+    "unit": "\u20ac"
+  },
+  {
+    "name": "Route profit",
+    "kind": "margin",
+    "unit": "\u20ac"
+  },
+  {
+    "name": "Profit per hour",
+    "kind": "ratio",
+    "unit": "\u20ac/h"
+  },
+  {
+    "name": "Load volume",
+    "kind": "volume",
+    "unit": "m\u00b3"
+  },
+  {
+    "name": "Payload margin",
+    "kind": "sub",
+    "unit": "kg"
+  },
+  {
+    "name": "Parcels per hour",
+    "kind": "rate",
+    "unit": "parcels/h"
+  },
+  {
+    "name": "Stops per route",
+    "kind": "ratio",
+    "unit": "stops"
+  },
+  {
+    "name": "Toll plus fuel total",
+    "kind": "add",
+    "unit": "\u20ac"
+  },
+  {
+    "name": "Tyre cost per km",
+    "kind": "ratio",
+    "unit": "\u20ac/km"
+  },
+  {
+    "name": "Maintenance reserve",
+    "kind": "percentOf",
+    "unit": "\u20ac"
+  },
+  {
+    "name": "Break-even deliveries",
+    "kind": "breakEven",
+    "unit": "deliveries"
+  },
+  {
+    "name": "CO2 estimate",
+    "kind": "mul",
+    "unit": "kg"
+  },
+  {
+    "name": "Driver pay route",
+    "kind": "mul",
+    "unit": "\u20ac"
+  },
+  {
+    "name": "Vehicle utilisation",
+    "kind": "percent",
+    "unit": "%"
+  },
+  {
+    "name": "Price per parcel needed",
+    "kind": "ratio",
+    "unit": "\u20ac"
+  },
+  {
+    "name": "Weekly route profit",
+    "kind": "margin",
+    "unit": "\u20ac"
+  }
+]

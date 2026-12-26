@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transport Steroid — 20 trade tools</title><meta name="description" content="Route cost, load and delivery margin per run — 20 free local tools for drivers, couriers and logistics teams. No account, no upload.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1220;color:#eef0ff;line-height:1.5}
+header{padding:30px 20px;background:linear-gradient(135deg,#ea580c,#334155);color:#fff}header .ic{font-size:3rem}h1{margin:4px 0;font-size:2.1rem}
+main{max-width:1050px;margin:auto;padding:20px;display:grid;gap:16px}.card{background:#1a1e33;border:1px solid #2c3157;border-radius:14px;padding:16px}
+label{display:block;font-weight:650;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #444a7a;background:#11142a;color:#fff;font:inherit}
+button{background:#ea580c;color:#fff;border:0;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:750;margin:6px 6px 0 0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.big{font-size:2rem;font-weight:850}.warn{background:#451a03;border:1px solid #f59e0b;padding:10px;border-radius:8px}pre{white-space:pre-wrap;background:#0b0e1d;padding:12px;border-radius:8px}</style></head>
+<body><header><div class="ic" aria-hidden="true">🚚</div><h1>Transport Steroid</h1><p><strong>Route cost, load and delivery margin per run.</strong> 20 tools for drivers, couriers and logistics teams — free, local, no account.</p></header>
+<main><section class="card"><label for="search">Search 20 tools</label><input id="search" type="search" placeholder="Type to filter…">
+<label for="tool">Tool</label><select id="tool"></select><div id="fields"></div>
+<button id="sample">Load sample</button><button id="fav">★ Favourite</button><button id="copy">Copy summary</button><button id="export">Export JSON</button>
+<label for="import">Import JSON</label><input id="import" type="file" accept="application/json"></section>
+<section class="card" aria-live="polite"><h2>Result</h2><div class="big" id="result">—</div><pre id="detail"></pre>
+<p>Everything runs in your browser. Inputs save locally on this device only; nothing is uploaded.</p></section></main>
+<script id="engine">const TOOLS=[{"name": "Fuel cost route", "kind": "fuel", "unit": "\u20ac"}, {"name": "Journey time", "kind": "speed", "unit": "h"}, {"name": "Average speed", "kind": "speed", "unit": "km/h"}, {"name": "Cost per km", "kind": "ratio", "unit": "\u20ac/km"}, {"name": "Delivery revenue", "kind": "mul", "unit": "\u20ac"}, {"name": "Route profit", "kind": "margin", "unit": "\u20ac"}, {"name": "Profit per hour", "kind": "ratio", "unit": "\u20ac/h"}, {"name": "Load volume", "kind": "volume", "unit": "m\u00b3"}, {"name": "Payload margin", "kind": "sub", "unit": "kg"}, {"name": "Parcels per hour", "kind": "rate", "unit": "parcels/h"}, {"name": "Stops per route", "kind": "ratio", "unit": "stops"}, {"name": "Toll plus fuel total", "kind": "add", "unit": "\u20ac"}, {"name": "Tyre cost per km", "kind": "ratio", "unit": "\u20ac/km"}, {"name": "Maintenance reserve", "kind": "percentOf", "unit": "\u20ac"}, {"name": "Break-even deliveries", "kind": "breakEven", "unit": "deliveries"}, {"name": "CO2 estimate", "kind": "mul", "unit": "kg"}, {"name": "Driver pay route", "kind": "mul", "unit": "\u20ac"}, {"name": "Vehicle utilisation", "kind": "percent", "unit": "%"}, {"name": "Price per parcel needed", "kind": "ratio", "unit": "\u20ac"}, {"name": "Weekly route profit", "kind": "margin", "unit": "\u20ac"}];
+const KINDS={"area": [["Length (m)", 10], ["Width (m)", 6]], "volume": [["Length (m)", 5], ["Width (m)", 4], ["Height/depth (m)", 0.2]], "perimeter": [["Length (m)", 10], ["Width (m)", 6]], "quote": [["Quantity", 20], ["Unit price (\u20ac)", 15], ["Labour hours", 4], ["Hourly rate (\u20ac)", 45]], "material": [["Area / units to cover", 50], ["Needed per unit", 2], ["Waste (%)", 10]], "scale": [["Base quantity", 100], ["Base portions", 4], ["Target portions", 10]], "ratio": [["Amount A", 100], ["Amount B", 4]], "percent": [["Part", 40], ["Total", 100]], "percentOf": [["Base amount", 1000], ["Percent (%)", 20]], "margin": [["Revenue (\u20ac)", 1000], ["Costs (\u20ac)", 650]], "rate": [["Amount", 120], ["Time", 2]], "mul": [["Quantity", 20], ["Per-unit amount", 15]], "add": [["Amount A", 100], ["Amount B", 25]], "sub": [["Starting amount", 1000], ["Used / deducted", 250]], "markup": [["Base amount", 100], ["Markup / allowance (%)", 20]], "discount": [["Original amount", 100], ["Reduction (%)", 15]], "vat": [["Amount excl. VAT (\u20ac)", 100], ["VAT rate (%)", 20]], "breakEven": [["Fixed costs (\u20ac)", 2000], ["Margin per unit (\u20ac)", 25]], "interest": [["Principal (\u20ac)", 10000], ["Annual rate (%)", 5], ["Years", 2]], "payment": [["Loan amount (\u20ac)", 200000], ["Annual rate (%)", 4], ["Years", 20]], "fuel": [["Distance (km)", 120], ["Consumption (L/100km)", 7], ["Fuel price (\u20ac/L)", 1.8]], "speed": [["Distance (km)", 120], ["Time / speed value", 2]], "weight": [["Volume / quantity", 2], ["Density / kg per unit", 1500]], "power": [["Volts", 230], ["Amps", 10]], "resistance": [["Resistivity", 0.0175], ["Length (m)", 20], ["Section (mm\u00b2)", 2.5]], "torque": [["Force (N)", 100], ["Lever arm (m)", 0.5]], "pressure": [["Force", 1000], ["Area", 0.1]], "circle": [["Diameter / radius value (m)", 4]], "circumference": [["Diameter (mm)", 650]], "spacing": [["Bed length (m)", 6], ["Bed width (m)", 1.2], ["Spacing (cm)", 30]], "bmi": [["Weight (kg)", 70], ["Height (m)", 1.75]], "drip": [["Volume (ml)", 500], ["Hours", 4], ["Drop factor (gtt/ml)", 20]], "grade": [["Score", 17], ["Maximum", 20]], "yield": [["Annual rent (\u20ac)", 12000], ["Price (\u20ac)", 200000]], "ev": [["Aperture f-number", 2.8], ["Shutter denominator (1/x s)", 250]], "blondel": [["Riser height (cm)", 17]], "dilution": [["Total solution (L)", 5], ["Dilution ratio (1:x)", 50]], "temp": [["Temperature (\u00b0C)", 37]], "percentChange": [["Old value", 100], ["New value", 125]], "convert": [["Value", 70]]};
+function computeTool(tool,v){
+ const k=tool.kind.split(':')[0], f=parseFloat((tool.kind.split(':')[1]||'1'));
+ const a=v[0]||0,b=v[1]||0,c=v[2]||0,d=v[3]||0; let r=0;
+ switch(k){
+  case 'area': r=a*b; break; case 'volume': r=a*b*c; break; case 'perimeter': r=2*(a+b); break;
+  case 'quote': r=a*b+c*d; break; case 'material': r=a*b*(1+c/100); break; case 'scale': r=b?a/b*c:0; break;
+  case 'ratio': case 'rate': r=b?a/b:0; break; case 'percent': r=b?a/b*100:0; break; case 'percentOf': r=a*b/100; break;
+  case 'margin': r=a-b; break; case 'mul': r=a*b; break; case 'add': r=a+b; break; case 'sub': r=a-b; break;
+  case 'markup': r=a*(1+b/100); break; case 'discount': r=a*(1-b/100); break; case 'vat': r=a*(1+b/100); break;
+  case 'breakEven': r=b?a/b:0; break; case 'interest': r=a*b/100*c; break;
+  case 'payment': {const m=b/100/12,n=c*12;r=m?a*m/(1-Math.pow(1+m,-n)):a/n;break;}
+  case 'fuel': r=a*b/100*c; break; case 'speed': r=b?a/b:0; break; case 'weight': r=a*b; break;
+  case 'power': r=a*b; break; case 'resistance': r=c?a*b/c:0; break; case 'torque': r=a*b; break;
+  case 'pressure': r=b?a/b:0; break; case 'circle': r=Math.PI*Math.pow(a/2,2); break;
+  case 'circumference': r=Math.PI*a; break; case 'spacing': r=c?Math.floor(a*100/c)*Math.floor(b*100/c):0; break;
+  case 'bmi': r=b?a/(b*b):0; break; case 'drip': r=b?a*c/(b*60):0; break; case 'grade': r=b?a/b*100:0; break;
+  case 'yield': r=b?a/b*100:0; break; case 'ev': r=Math.log2(a*a*b); break; case 'blondel': r=63-2*a; break;
+  case 'dilution': r=b?a*1000/(b+1):0; break; case 'temp': r=a*9/5+32; break;
+  case 'percentChange': r=a?(b-a)/a*100:0; break; case 'convert': r=a*f; break; default: r=a*b;
+ }
+ return {result:r, plus10:r*1.1, perUnit:(v[0]?r/v[0]:0)};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);let cur=0;
+function fill(){const q=$('search').value.toLowerCase();$('tool').innerHTML=TOOLS.map((t,i)=>[t,i]).filter(([t])=>t.name.toLowerCase().includes(q)).map(([t,i])=>`<option value="${i}">${t.name}</option>`).join('');if($('tool').options.length){cur=+$('tool').value;fields();}}
+function fields(){const t=TOOLS[cur],defs=KINDS[t.kind.split(':')[0]];$('fields').innerHTML=defs.map((f,i)=>`<label>${f[0]}<input data-i="${i}" type="number" step="any" value="${f[1]}"></label>`).join('');
+document.querySelectorAll('#fields input').forEach(x=>x.oninput=calc);calc();}
+function vals(){return [...document.querySelectorAll('#fields input')].map(x=>parseFloat(x.value)||0)}
+function calc(){const t=TOOLS[cur],o=computeTool(t,vals());$('result').textContent=o.result.toLocaleString(undefined,{maximumFractionDigits:3})+' '+t.unit;
+$('detail').textContent=`${t.name}\nResult: ${o.result.toFixed(3)} ${t.unit}\nWith 10% contingency: ${o.plus10.toFixed(3)} ${t.unit}\nPer first input unit: ${o.perUnit.toFixed(3)}`;
+localStorage.setItem('transport-steroid',JSON.stringify({cur,vals:vals()}));}
+$('search').oninput=fill;$('tool').onchange=()=>{cur=+$('tool').value;fields()};$('sample').onclick=fields;
+$('fav').onclick=()=>{let f=JSON.parse(localStorage.getItem('transport-steroid-fav')||'[]');if(!f.includes(cur))f.push(cur);localStorage.setItem('transport-steroid-fav',JSON.stringify(f));alert('Saved favourite: '+TOOLS[cur].name)};
+$('copy').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('detail').textContent);
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({tool:TOOLS[cur].name,vals:vals()},null,2)],{type:'application/json'}));a.download='transport-steroid.json';a.click()};
+$('import').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(s=>{const j=JSON.parse(s);const i=TOOLS.findIndex(t=>t.name===j.tool);if(i>=0){cur=i;$('tool').value=i;fields();document.querySelectorAll('#fields input').forEach((x,k)=>x.value=j.vals[k]??x.value);calc();}})};
+fill();
+</script></body></html>
